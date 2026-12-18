@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMate</title>
+    <meta name="claude:search" content="TaskMate is a student task manager. You add tasks with a subject, category, due date and priority, then mark them complete, edit, delete or search them. A dark navy sidebar filters the list by pending, completed or overdue, above counters for each. It works like a to-do list or homework planner.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NEW: Login and Registration -->
+    <section id="authPage" class="auth-box">
+        <h1>✓ TaskMate</h1>
+        <p>Student Task Management System</p>
+
+        <h2 id="authTitle">Login</h2>
+
+        <form id="authForm">
+            <label for="username">Username</label>
+            <input id="username"
+                   placeholder="Enter username"
+                   required
+                   autocomplete="username"
+                   maxlength="30">
+
+            <label for="password">Password</label>
+            <input type="password" id="password"
+                   placeholder="Enter password"
+                   minlength="6" required
+                   autocomplete="current-password">
+
+            <button id="authBtn">Login</button>
+        </form>
+
+        <p id="authMessage" role="status"></p>
+
+        <button id="switchAuth" class="switch-btn">
+            Don't have an account? Register
+        </button>
+
+        <small>Accounts are saved online with Firebase. Don't reuse a password from another site.</small>
+    </section>
+
+    <!-- Dashboard Sidebar -->
+    <aside id="sidebar" hidden>
+        <h1>✓ TaskMate</h1>
+        <p>Student Task Management</p>
+
+        <button data-filter="all">Dashboard</button>
+        <button data-filter="pending">Pending</button>
+        <button data-filter="completed">Completed</button>
+        <button data-filter="overdue">Overdue</button>
+
+        <!-- NEW: Student Name and Logout -->
+        <p id="studentName"></p>
+        <button id="logoutBtn">Logout</button>
+    </aside>
+
+    <!-- Main Dashboard -->
+    <main id="dashboard" hidden>
+        <h1>My Dashboard</h1>
+        <p>Plan smarter. Study better.</p>
+
+        <div class="stats">
+            <div>Total <h2 id="total">0</h2></div>
+            <div>Pending <h2 id="pending">0</h2></div>
+            <div>Completed <h2 id="completed">0</h2></div>
+            <div>Overdue <h2 id="overdue">0</h2></div>
+        </div>
+
+        <!-- Add Task -->
+        <section>
+            <h2>Add Task</h2>
+
+            <form id="taskForm">
+                <input id="title"
+                       placeholder="Task title" required>
+
+                <input id="subject"
+                       placeholder="Subject" required>
+
+                <select id="category" aria-label="Category">
+                    <option>Assignment</option>
+                    <option>Activity</option>
+                    <option>Project</option>
+                    <option>Exam</option>
+                </select>
+
+                <input type="date" id="due"
+                       aria-label="Due date" required>
+
+                <select id="priority" aria-label="Priority">
+                    <option>Low</option>
+                    <option selected>Medium</option>
+                    <option>High</option>
+                </select>
+
+                <button id="saveBtn">Add Task</button>
+            </form>
+        </section>
+
+        <!-- My Tasks -->
+        <section id="tasksSection">
+            <h2 id="listTitle">My Tasks</h2>
+
+            <input id="search"
+                   placeholder="Search tasks..."
+                   oninput="showTasks()">
+
+            <div id="taskList"></div>
+        </section>
+    </main>
+
+    <!-- Firebase (online database) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+
+    <script src="TestMe.js"></script>
+
+</body>
+</html>

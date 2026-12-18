@@ -1,0 +1,189 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #24304a;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+aside {
+    width: 230px;
+    background: #182443;
+    color: white;
+    padding: 25px;
+}
+
+aside button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    background: #34466e;
+    text-align: left;
+}
+
+aside button.active {
+    background: #5364dc;
+}
+
+/* Main Dashboard */
+
+main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.stats div, section {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px #0000000d;
+}
+
+/* Forms and Buttons */
+
+form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+input, select, button {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font: inherit;
+    min-width: 0;
+}
+
+button {
+    background: #5364dc;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+#search {
+    width: 100%;
+}
+
+/* Task List */
+
+.task {
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+    overflow-wrap: anywhere;
+}
+
+.task button {
+    margin: 5px 5px 0 0;
+}
+
+.delete {
+    background: #dc3545;
+}
+
+.complete {
+    background: #198754;
+}
+
+.done h3 {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.overdue h3 {
+    color: #dc3545;
+}
+
+/* Responsive Design */
+
+@media (max-width: 700px) {
+    body { display: block; }
+    aside { width: 100%; }
+    main { padding: 15px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    form { grid-template-columns: 1fr; }
+}
+
+/* NEW: Login and Registration Design */
+
+[hidden] {
+    display: none !important;
+}
+
+.auth-box {
+    width: min(400px, 92%);
+    margin: auto;
+    padding: 35px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px #00000015;
+}
+
+.auth-box h1 {
+    color: #5364dc;
+    margin-top: 0;
+}
+
+.auth-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.auth-box input,
+.auth-box button {
+    width: 100%;
+}
+
+.switch-btn {
+    background: transparent;
+    color: #5364dc;
+    margin-bottom: 10px;
+}
+
+#authMessage {
+    color: #a52a2a;
+    overflow-wrap: anywhere;
+}
+
+.auth-box small {
+    color: #67738b;
+}
+
+/* NEW: Logout Button and Student Name */
+
+#logoutBtn {
+    background: #dc3545;
+}
+
+#studentName {
+    margin-top: 30px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+    .auth-box {
+        margin: 40px auto;
+    }
+}
